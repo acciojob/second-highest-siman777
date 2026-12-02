@@ -9,7 +9,24 @@
 <body>	
 	<script>
 		function secondHighest(arr) {
-			//Write your code here
+			let n=arr.length;
+			if(n===1 || n===0) return -Infinity;
+			let maxIndex=0;
+			let secondMax=-Infinity;
+			let secondMaxIndex=-1;
+
+			for(let i=1;i<n;i++){
+				if(arr[maxIndex]<arr[i]){
+					secondMaxIndex=maxIndex;
+					maxIndex=i;
+				}
+				else if(arr[maxIndex]!==arr[i] && secondMax<arr[i]){
+				    secondMax=arr[i];
+				    secondMaxIndex=i;
+				}
+				
+			}
+			return secondMaxIndex===-1?-Infinity:arr[secondMaxIndex];
 			
 		}
 
